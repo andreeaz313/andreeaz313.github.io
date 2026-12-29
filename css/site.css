@@ -202,3 +202,5 @@ footer img{flex:none;height:132px;width:auto}
 @media(max-width:760px){.standing .shape{min-height:0;display:flex;flex-direction:column}.standing .portrait{order:1;position:relative;right:auto;width:min(58%,260px);margin:24px 6px 0 auto}.standing .shape::before{inset:0 0 0 38%}}
 .files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
 .files a{display:inline-block;padding-block:6px;margin-block:-6px}
+.tiles.all li:only-child{grid-column:1/-1}
+@media(min-width:761px){.tiles.all li:only-child .cover{height:clamp(420px,44vw,620px)}}

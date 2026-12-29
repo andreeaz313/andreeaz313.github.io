@@ -1,5 +1,7 @@
 {
   const C = CONTENT, $ = id => document.getElementById(id);
+  C.projects = C.projects.filter(p => !p.example);   // examples are never shown
+  const alone = C.projects.length < 2;
   // Every page is its own HTML file. Inside the Claude preview, which shows the site in a frame,
   // links switch the page in place instead.
   const framed = window.self !== window.top;
@@ -12,7 +14,6 @@
     behance: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
   };
-  const todo = hint => `<span class="todo"><b>${t(C.ui.todo)}</b> ${t(hint)}</span>`;
   // Every plan is drawn twice: as a sketch, and in colour over its right half.
   const plan = p => {
     if (p.images) return `<div class="plan pair"><img src="${p.images.sketch}" alt="" width="2180" height="1424"><img class="colour" src="${p.images.render}" alt="" width="2180" height="1424"></div>`;
@@ -23,14 +24,14 @@
   // The interactive picture: drag anywhere on it, or use the arrow keys on the handle.
   const compare = () => `<div class="compare">${$('room').innerHTML}
     <label class="handle"><input id="mix" type="range" min="0" max="100" value="50" aria-label="${t(C.home.mix)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>${['left', 'right'].map(side => `<svg class="arrow ${side}" viewBox="0 0 24 24" aria-hidden="true"><path class="halo" d="M15 5l-7 7 7 7"/><path d="M15 5l-7 7 7 7"/></svg>`).join('')}</label></div>`;
-  const meta = p => `<p class="meta">${t(C.categories[p.category])}${p.example ? `, ${t(C.ui.example).toLowerCase()}` : ''}</p>`;
+  const meta = p => `<p class="meta">${t(C.categories[p.category])}</p>`;
   // The one heading style of the site: a large fading word over a bold line.
   const NAME = 'Andreea Zaharia';
   const heading = (word, line, tag = 'h2') => `<${tag} class="heading"><span>${word}</span> ${line}</${tag}>`;
   // Heading on the slanted shape at the left, content at the right. Opens every main section.
   const opening = (word, line, right, tag, inShape = '') => `<div class="opening"><div class="shape">${inShape}${heading(word, line, tag)}</div><div class="text">${right}</div></div>`;
   const paragraphs = list => list.map(x => `<p>${t(x)}</p>`).join('');
-  const tile = (p, i, all, copy) => `<li${copy ? ' aria-hidden="true"' : ''}><a href="project-${p.id}.html"${copy ? ' tabindex="-1"' : ''}><div class="cover">${plan(p)}${p === C.projects[0] ? `<span class="badge">${t(C.ui.latest)}</span>` : ''}</div>
+  const tile = (p, i, all, copy) => `<li${copy ? ' aria-hidden="true"' : ''}><a href="project-${p.id}.html"${copy ? ' tabindex="-1"' : ''}><div class="cover">${plan(p)}${p === C.projects[0] && !alone ? `<span class="badge">${t(C.ui.latest)}</span>` : ''}</div>
     <div class="label"><div><h3>${t(p.title)}</h3>${meta(p)}</div><svg class="go" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M14 26L26 14M16 14h10v10"/></svg></div></a></li>`;
   const arrow = (side, label, d) => `<button type="button" class="step ${side}" data-step="${side}" aria-label="${t(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
   const carousel = list => `<div class="carousel"><ul class="tiles" id="tiles" data-count="${list.length}" tabindex="0" aria-label="${t(C.pages.work)}">${Array.from({ length: Math.ceil(5 / list.length) + 3 }, (_, k) => list.map(p => tile(p, 0, list, k !== 1)).join('')).join('')}</ul>${arrow('back', C.ui.back, 'M20 12H4M10 6l-6 6 6 6')}${arrow('forward', C.ui.forward, 'M4 12h16M14 6l6 6-6 6')}<button type="button" class="hold" id="hold"></button></div>`;
@@ -55,13 +56,13 @@
         ${compare()}</section>
       <section class="band grey">${opening(t(C.home.about), NAME, `<p class="lead">${t(C.about.title)}</p>${paragraphs(C.about.text)}<p><a href="about.html">${t(C.ui.moreAbout)}</a></p>`)}
         <dl class="stats">${C.stats.map(x => `<div><dt>${t(x)}</dt><dd>${t(x.value)}</dd></div>`).join('')}</dl></section>
-      <section class="band">${opening(t(C.pages.work), NAME, `${paragraphs(C.work.text)}<p><a href="work.html">${t(C.ui.allWork)}</a></p>`)}
-        ${carousel(C.projects)}</section>`,
+      <section class="band">${opening(t(C.pages.work), NAME, `${paragraphs(C.work.text)}<p>${alone ? t(C.ui.more) : `<a href="work.html">${t(C.ui.allWork)}</a>`}</p>`)}
+        ${C.projects.length < 3 ? `<ul class="tiles all">${C.projects.map(p => tile(p)).join('')}</ul>` : carousel(C.projects)}</section>`,
 
     work: () => `
       <section class="band">${opening(t(C.pages.work), NAME, `${paragraphs(C.work.text)}
-        <div class="filter" role="group" aria-label="${t(C.ui.filter)}">${[['all', C.ui.all], ...Object.entries(C.categories)].map(([id, name]) => `<button type="button" id="filter-${id}" data-filter="${id}" aria-pressed="${filter === id}">${t(name)}</button>`).join('')}</div>`, 'h1')}
-        <ul class="tiles all">${C.projects.filter(p => filter === 'all' || p.category === filter).map(tile).join('')}</ul></section>`,
+        ${alone ? `<p>${t(C.ui.more)}</p>` : `<div class="filter" role="group" aria-label="${t(C.ui.filter)}">${[['all', C.ui.all], ...Object.entries(C.categories)].map(([id, name]) => `<button type="button" id="filter-${id}" data-filter="${id}" aria-pressed="${filter === id}">${t(name)}</button>`).join('')}</div>`}`, 'h1')}
+        <ul class="tiles all">${C.projects.filter(p => filter === 'all' || p.category === filter).map(p => tile(p)).join('')}</ul></section>`,
 
     about: () => `
       <section class="band grey standing">${opening(t(C.pages.about), NAME, `<p class="lead">${t(C.about.title)}</p>${paragraphs(C.about.text)}`, 'h1', `<img class="portrait" src="img/portrait.webp" alt="${t(C.about.photo)}" width="434" height="788">`)}</section>
@@ -69,29 +70,32 @@
 
     contact: () => `
       <section class="band grey">${opening(t(C.pages.contact), NAME, `<p class="lead">${t(C.contact.title)}</p><p>${t(C.contact.text)}</p>
-        ${form()}
+        ${C.contact.form.key || framed ? form() : ''}
         <p class="reach">${t(C.contact.reach)}</p>
         <ul class="links">${C.contact.links.map(x => `<li><a href="${x.url}" title="${t(x.title)}" aria-label="${t(x.title)}: ${x.text}"${x.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${ICONS[x.icon]}</a></li>`).join('')}</ul>`, 'h1')}</section>`,
 
     lost: () => `<section class="band grey">${opening('404', t(C.ui.lostTitle), `<p>${t(C.ui.lostText)}</p><p><a href="work.html">${t(C.ui.allWork)}</a></p>`, 'h1')}</section>`
   };
 
+  const sheet = (src, title) => `<img class="sheet" src="${src}" alt="${t(title)}" width="2180" height="1424">`;
   const media = {
-    text: () => '',
-    plan: p => p.images ? `<img class="sheet" src="${p.images.sketch}" alt="${t(C.sections.plan.title)}" width="2180" height="1424">` : plan(p),
-    swatches: () => `<div class="swatches" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`,
-    images: () => `<div class="shots" aria-hidden="true">${'<i></i>'.repeat(3)}</div>`
+    plan: p => p.images ? sheet(p.images.sketch, C.sections.plan.title) : '',
+    images: p => p.images ? sheet(p.images.full, C.sections.renders.title) : ''
   };
   const project = p => {
     const i = C.projects.indexOf(p), n = C.projects.length;
     const before = C.projects[(i + n - 1) % n], after = C.projects[(i + 1) % n];
+    const facts = C.facts.filter(f => p.facts?.[f.id]);
+    const parts = p.sections.map(id => {
+      const s = C.sections[id], picture = media[s.kind]?.(p) || '', text = p.texts?.[id];
+      return picture || text ? `<section class="part split"><h2>${t(s.title)}</h2><div>${picture}${text ? `<p>${t(text)}</p>` : ''}</div></section>` : '';
+    }).join('');
     return `
       <article>${p.cover === 'room'
         ? `<section class="hero"><div class="intro">${heading(t(C.ui.project), t(p.title), 'h1')}<div class="text"><p>${t(p.summary)}</p>${meta(p)}</div></div>${compare()}</section>`
         : `<section class="band split grey"><div class="text">${heading(t(C.ui.project), t(p.title), 'h1')}<p>${t(p.summary)}</p>${meta(p)}</div>${plan(p)}</section>`}
-      <section class="band"><dl class="facts">${C.facts.map(f => `<div><dt>${t(f)}</dt><dd>${todo(f.hint)}</dd></div>`).join('')}</dl>
-      ${p.sections.map(id => { const s = C.sections[id]; return `<section class="part split"><h2>${t(s.title)}</h2><div>${media[s.kind](p)}<p>${todo(s.hint)}</p></div></section>`; }).join('')}</section></article>
-      <nav class="pager band" aria-label="${t(C.pages.work)}"><a href="project-${before.id}.html"><small>${t(C.ui.prev)}</small>${t(before.title)}</a><a href="project-${after.id}.html"><small>${t(C.ui.next)}</small>${t(after.title)}</a></nav>`;
+      ${facts.length || parts ? `<section class="band">${facts.length ? `<dl class="facts">${facts.map(f => `<div><dt>${t(f)}</dt><dd>${t(p.facts[f.id])}</dd></div>`).join('')}</dl>` : ''}${parts}</section>` : ''}</article>
+      ${alone ? '' : `<nav class="pager band" aria-label="${t(C.pages.work)}"><a href="project-${before.id}.html"><small>${t(C.ui.prev)}</small>${t(before.title)}</a><a href="project-${after.id}.html"><small>${t(C.ui.next)}</small>${t(after.title)}</a></nav>`}`;
   };
 
   function render() {

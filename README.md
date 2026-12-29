@@ -14,14 +14,20 @@ Site static bilingv (engleză implicit, română). HTML, CSS și JavaScript simp
 
 `python3 -m http.server`, apoi http://localhost:8000
 
-## Înainte de lansare
+## Adăugarea unui proiect
 
-- [ ] CV-urile actualizate, fără număr de telefon (nu sunt încă în repository)
-- [ ] cifrele de pe prima pagină confirmate și potrivite cu CV-ul
-- [ ] proiectele marcate „exemplu” înlocuite cu proiecte reale, cu acordul clienților
-- [ ] toate câmpurile „De completat” rezolvate
-- [ ] cheia Web3Forms a Andreei în `contact.form.key` (`js/content.js`), apoi un mesaj real de probă
-- [ ] nota despre datele personale verificată
-- [ ] `noindex` scos din fișierele `.html`
+1. imaginile în `img/`
+2. o intrare nouă la începutul listei `projects` din `js/content.js`
+3. o copie a fișierului `project-apartment.html`, cu numele `project-<id>.html` și cu `data-page` și `<title>` schimbate
 
-Repository-ul devine public la lansare, împreună cu tot istoricul lui. Nu adăugați aici parole, telefoane, adrese sau documente confidențiale, nici temporar.
+Un proiect cu `example: true` nu apare pe site. Secțiunile și datele fără conținut nu apar nici ele.
+
+## De adăugat după prima publicare
+
+- [ ] celelalte proiecte, cu acordul clienților
+- [ ] CV-urile actualizate, fără număr de telefon
+- [ ] cheia Web3Forms a Andreei în `contact.form.key` (`js/content.js`); până atunci formularul este ascuns
+- [ ] nota despre datele personale verificată, înainte de activarea formularului
+- [ ] `noindex` scos din fișierele `.html`, ca site-ul să apară în Google
+
+Repository-ul public arată și tot istoricul lui. Nu adăugați aici parole, telefoane, adrese sau documente confidențiale, nici temporar.

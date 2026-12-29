@@ -18,6 +18,7 @@ const CONTENT = {
     play: { ro: 'Pornește derularea', en: 'Resume the movement' },
     all: { ro: 'Toate', en: 'All' },
     filter: { ro: 'Filtrează proiectele', en: 'Filter projects' },
+    more: { ro: 'Adaug în curând și celelalte proiecte.', en: 'I will be adding the other projects soon.' },
     allWork: { ro: 'Vezi toate proiectele', en: 'See all projects' },
     moreAbout: { ro: 'Citește despre Andreea', en: 'Read about Andreea' },
     write: { ro: 'Vezi datele de contact', en: 'See contact details' },
@@ -58,13 +59,14 @@ const CONTENT = {
     interior: { ro: 'Design interior', en: 'Interior design' },
     viz: { ro: 'Vizualizare 3D', en: '3D visualisation' }
   },
+  // A project shows only the facts it has: facts: { year: { ro: '2026', en: '2026' } }. The hint is a note for the author, never shown.
   facts: [
-    { ro: 'Statut', en: 'Status', hint: { ro: 'personal, curs, concept sau client', en: 'personal, course, concept or client' } },
-    { ro: 'An', en: 'Year', hint: { ro: 'anul finalizării', en: 'year completed' } },
-    { ro: 'Rol', en: 'Role', hint: { ro: 'ce a făcut Andreea', en: 'what Andreea did' } },
-    { ro: 'Programe', en: 'Software', hint: { ro: 'doar cele folosite', en: 'only those used' } }
+    { id: 'status', ro: 'Statut', en: 'Status', hint: { ro: 'personal, curs, concept sau client', en: 'personal, course, concept or client' } },
+    { id: 'year', ro: 'An', en: 'Year', hint: { ro: 'anul finalizării', en: 'year completed' } },
+    { id: 'role', ro: 'Rol', en: 'Role', hint: { ro: 'ce a făcut Andreea', en: 'what Andreea did' } },
+    { id: 'software', ro: 'Programe', en: 'Software', hint: { ro: 'doar cele folosite', en: 'only those used' } }
   ],
-  // The case study template. A project lists only the sections it really has.
+  // The case study template. A section appears once the project has its text, texts: { brief: { ro: '…', en: '…' } }, or its pictures.
   sections: {
     research: { kind: 'text', title: { ro: 'Observație și documentare', en: 'Observation and research' }, hint: { ro: 'Cum era spațiul, cine îl folosește și ce a observat Andreea.', en: 'What the space was like, who uses it and what Andreea noticed.' } },
     brief: { kind: 'text', title: { ro: 'Cerințe și constrângeri', en: 'Brief and constraints' }, hint: { ro: 'Ce trebuia rezolvat: nevoi, buget, dimensiuni, limite tehnice.', en: 'What had to be solved: needs, budget, dimensions, technical limits.' } },
@@ -76,9 +78,10 @@ const CONTENT = {
   },
   // A new project also needs its own page: copy a project-*.html file and change data-page.
   // Newest first: the first project opens the gallery. images holds a matching sketch and render; cover: 'room' shows them in the interactive picture.
+  // A project marked example: true is not shown on the site.
   projects: [
     { id: 'apartment', category: 'interior', cover: 'room',
-      images: { sketch: 'img/apartment-plan.svg', render: 'img/apartment-render-small.webp' },
+      images: { sketch: 'img/apartment-plan.svg', render: 'img/apartment-render-small.webp', full: 'img/apartment-render.webp' },
       title: { ro: 'Apartament cu două camere', en: 'Two-room apartment' },
       summary: { ro: 'Living, dormitor, bucătărie și balcon, de la plan la randare.', en: 'Living room, bedroom, kitchen and balcony, from plan to render.' },
       sections: ['research', 'brief', 'concept', 'plan', 'development', 'renders', 'outcome'] },
