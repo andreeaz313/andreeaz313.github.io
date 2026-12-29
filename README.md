@@ -25,9 +25,10 @@ Un proiect cu `example: true` nu apare pe site. Secțiunile și datele fără co
 ## De adăugat după prima publicare
 
 - [ ] celelalte proiecte, cu acordul clienților
-- [ ] CV-urile actualizate, fără număr de telefon
-- [ ] cheia Web3Forms a Andreei în `contact.form.key` (`js/content.js`); până atunci formularul este ascuns
-- [ ] nota despre datele personale verificată, înainte de activarea formularului
 - [ ] `noindex` scos din fișierele `.html`, ca site-ul să apară în Google
 
 Repository-ul public arată și tot istoricul lui. Nu adăugați aici parole, telefoane, adrese sau documente confidențiale, nici temporar.
+
+CV-urile nu se publică: se trimit separat, la cerere.
+
+Formularul de contact este pregătit, dar ascuns. Apare după completarea cheii Web3Forms în `contact.form.key` (`js/content.js`); înainte de activare trebuie verificată nota despre datele personale.

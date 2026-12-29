@@ -163,10 +163,11 @@ footer h2+p{margin-top:12px}footer .heading span{background-image:linear-gradien
 footer{display:flex;justify-content:space-between;align-items:center;gap:32px}
 footer img{flex:none;height:132px;width:auto}
 @media(max-width:760px){footer{flex-direction:column;align-items:start}footer img{height:104px}}
-.links{list-style:none;padding:0;margin:0;display:flex;gap:14px}
-.links a{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--ink);border-radius:50%;transition:background .2s,color .2s}
-.links a:hover,.links a:active{background:var(--ink);color:var(--bg)}
-.links svg{width:22px;height:22px;fill:currentColor}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:4px;justify-items:start}
+.links a{display:flex;align-items:center;gap:14px;min-height:44px;text-decoration:none}
+.links a:hover span{text-decoration:underline;text-underline-offset:4px}
+.links span{min-width:0;overflow-wrap:anywhere}
+.links svg{flex:none;width:22px;height:22px;fill:currentColor}
 .write{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .text>.write{margin-top:32px}
 .write>*{grid-column:1/-1;margin:0}
@@ -204,3 +205,4 @@ footer img{flex:none;height:132px;width:auto}
 .files a{display:inline-block;padding-block:6px;margin-block:-6px}
 .tiles.all li:only-child{grid-column:1/-1}
 @media(min-width:761px){.tiles.all li:only-child .cover{height:clamp(420px,44vw,620px)}}
+@media(max-width:374px){.links a{gap:10px;font-size:15px}}

@@ -151,8 +151,8 @@ const CONTENT = {
     reach: { ro: 'Mă puteți contacta la:', en: 'Contact me:' },
     links: [
       { icon: 'email', title: { ro: 'Email', en: 'Email' }, text: 'andreeazaharia313@gmail.com', url: 'mailto:andreeazaharia313@gmail.com' },
-      { icon: 'behance', title: { ro: 'Behance', en: 'Behance' }, text: 'andreeazaharia9', url: 'https://www.behance.net/andreeazaharia9' },
-      { icon: 'linkedin', title: { ro: 'LinkedIn', en: 'LinkedIn' }, text: 'andreeazaharia313', url: 'https://www.linkedin.com/in/andreeazaharia313' }
+      { icon: 'behance', title: { ro: 'Behance', en: 'Behance' }, text: 'behance.net/andreeazaharia9', url: 'https://www.behance.net/andreeazaharia9' },
+      { icon: 'linkedin', title: { ro: 'LinkedIn', en: 'LinkedIn' }, text: 'linkedin.com/in/andreeazaharia313', url: 'https://www.linkedin.com/in/andreeazaharia313' }
     ]
   }
 };
