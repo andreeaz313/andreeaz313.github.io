@@ -1,11 +1,14 @@
 // All texts and projects live here. Every text has a Romanian and an English version.
 // todo: true marks content Andreea still has to supply. Remove it once the text is real.
 const CONTENT = {
-  logo: 'img/logo.svg',
-  logoLight: 'img/logo-light.svg',
+  logo: 'img/logo-landscape.svg',
+  logoNegative: 'img/logo-landscape-negative.svg',
   ui: {
     pageTitle: { ro: 'Andreea Zaharia, design interior', en: 'Andreea Zaharia, interior design' },
     logo: { ro: 'Andreea Zaharia, acasă', en: 'Andreea Zaharia, home' },
+    menuOpen: { ro: 'Deschide meniul', en: 'Open the menu' },
+    menuClose: { ro: 'Închide meniul', en: 'Close the menu' },
+    top: { ro: 'Înapoi sus', en: 'Back to top' },
     nav: { ro: 'Navigare principală', en: 'Main navigation' },
     lang: { ro: 'Limba', en: 'Language' },
     todo: { ro: 'De completat', en: 'To be supplied' },
@@ -21,7 +24,6 @@ const CONTENT = {
     more: { ro: 'Adaug în curând și celelalte proiecte.', en: 'I will be adding the other projects soon.' },
     allWork: { ro: 'Vezi toate proiectele', en: 'See all projects' },
     moreAbout: { ro: 'Citește despre Andreea', en: 'Read about Andreea' },
-    write: { ro: 'Vezi datele de contact', en: 'See contact details' },
     prev: { ro: 'Proiectul anterior', en: 'Previous project' },
     next: { ro: 'Proiectul următor', en: 'Next project' },
     onPage: { ro: 'Secțiunile proiectului', en: 'Project sections' },
@@ -128,7 +130,6 @@ const CONTENT = {
   },
   contact: {
     title: { ro: 'Hai să vorbim despre un spațiu', en: 'Let’s talk about a space' },
-    footer: [{ ro: 'Hai să vorbim', en: 'Let’s talk' }, { ro: 'despre un spațiu', en: 'about a space' }],
     text: { ro: 'Pentru angajare, colaborări sau întrebări despre proiecte.', en: 'For job opportunities, collaborations or questions about the projects.' },
     form: {
       // Andreea's own Web3Forms access key. While it is empty the form shows, but says that it cannot send yet.

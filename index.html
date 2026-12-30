@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Andreea Zaharia, interior design</title>
-<meta name="claude:search" content="Bilingual Romanian and English prototype of an interior design portfolio website. Browse the home page, project list, case study template, about, process and contact sections. A slider turns a dimensioned room drawing into a furnished room. Content still to be supplied is marked.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Andreea Zaharia, Interior Designer and 3D Visualizer. Bilingual portfolio, in English and Romanian.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css">
+<meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d2612" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/site.css?v=20261230">
 </head>
 <body data-page="home">
 <header>
   <a class="logo" id="logo" href="index.html"></a>
+  <button type="button" class="menu" id="menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20"/><path d="M2 12h20"/><path d="M2 18h20"/></svg></button>
   <nav id="nav"></nav>
   <div class="lang" id="lang" role="group">
     <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
@@ -27,7 +31,7 @@
     <g clip-path="url(#cut)"><rect x="-9000" y="-4000" width="20000" height="12000" class="ground"/><image href="img/apartment-render.webp" width="2180" height="1424"/></g>
     <path id="cutLine" class="cut" d="M1090 -4000V8000"/>
   </svg></template>
-<script src="js/content.js"></script>
-<script src="js/site.js"></script>
+<script src="js/content.js?v=20261230"></script>
+<script src="js/site.js?v=20261230"></script>
 </body>
 </html>

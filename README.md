@@ -14,6 +14,10 @@ Site static bilingv (engleză implicit, română). HTML, CSS și JavaScript simp
 
 `python3 -m http.server`, apoi http://localhost:8000
 
+## La fiecare actualizare
+
+Numărul din `?v=20261230`, din toate fișierele `.html`, se schimbă cu data nouă. Altfel, browserele pot arăta câteva minute versiunea veche.
+
 ## Adăugarea unui proiect
 
 1. imaginile în `img/`
