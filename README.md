@@ -1,38 +1,40 @@
 # Portofoliu Andreea Zaharia
 
-Site static bilingv (engleză implicit, română). HTML, CSS și JavaScript simplu, fără instalare și fără build.
+Site static bilingv: engleză la adresa principală, română la `/ro/`. HTML, CSS și JavaScript simplu.
 
 ## Unde se modifică
 
-- `js/content.js`: toate textele, cifrele, proiectele și datele de contact, în perechi `ro` / `en`
+- `js/content.js`: toate textele, cifrele, proiectele, întrebările frecvente, descrierile pentru Google și datele de contact, în perechi `ro` / `en`
 - `js/site.js`: afișarea paginilor, imaginea interactivă, caruselul și formularul
-- `css/site.css`: culori, fonturi și așezare
-- `img/`: logo, portret, planuri și randări
-- fiecare pagină are fișierul ei `.html`; un proiect nou are nevoie și de `project-<id>.html`
+- `css/site.css`: culori, fonturi, așezare și mișcarea formelor
+- `img/projects/`: imaginile proiectelor
+- `tools/pages/`: scheletul fiecărei pagini
 
-## Vizualizare locală
-
-`python3 -m http.server`, apoi http://localhost:8000
+Fișierele `.html` din rădăcină și din `ro/`, plus `sitemap.xml` și `robots.txt`, sunt generate. Nu se modifică de mână.
 
 ## La fiecare actualizare
 
-Numărul din `?v=20261230`, din toate fișierele `.html`, se schimbă cu data nouă. Altfel, browserele pot arăta câteva minute versiunea veche.
+O modificare în `js/content.js` ajunge în pagini numai după regenerare, cu data zilei:
+
+`python3 tools/update.py 20270115`
+
+O singură dată, înainte: `pip install playwright` și `playwright install chromium`.
+
+Paginile sunt scrise complet, ca motoarele de căutare și asistenții AI să citească textele fără să ruleze JavaScript.
+
+## Imaginile proiectelor
+
+Imaginile actuale sunt provizorii, la rezoluția din Behance. Versiunile HD se pun cu același nume, iar dimensiunile lor se actualizează în `js/content.js`.
 
 ## Adăugarea unui proiect
 
-1. imaginile în `img/`
-2. o intrare nouă la începutul listei `projects` din `js/content.js`
-3. o copie a fișierului `project-apartment.html`, cu numele `project-<id>.html` și cu `data-page` și `<title>` schimbate
+1. imaginile în `img/projects/<nume>/`
+2. o intrare nouă în lista `projects` din `js/content.js`
+3. o copie a unei pagini `tools/pages/project-….html`, cu numele `project-<id>.html` și cu `data-page` schimbat
+4. regenerarea paginilor
 
-Un proiect cu `example: true` nu apare pe site. Secțiunile și datele fără conținut nu apar nici ele.
-
-## De adăugat după prima publicare
-
-- [ ] celelalte proiecte, cu acordul clienților
-- [ ] `noindex` scos din fișierele `.html`, ca site-ul să apară în Google
+## Reguli
 
 Repository-ul public arată și tot istoricul lui. Nu adăugați aici parole, telefoane, adrese sau documente confidențiale, nici temporar.
-
-CV-urile nu se publică: se trimit separat, la cerere.
 
 Formularul de contact este pregătit, dar ascuns. Apare după completarea cheii Web3Forms în `contact.form.key` (`js/content.js`); înainte de activare trebuie verificată nota despre datele personale.

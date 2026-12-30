@@ -79,9 +79,10 @@ a:hover .colour,a:focus-visible .colour,.seen .colour{clip-path:polygon(0 0,300p
 .heading span{display:block;width:max-content;max-width:100%;padding-bottom:.14em;margin-bottom:-.14em;font-size:1.75em;line-height:1.1;background:linear-gradient(var(--ink) 10%,rgb(13 38 18/.28) 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .opening{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px}
 .shape{position:relative;min-height:400px;padding-top:12px}
-.shape::before{content:"";position:absolute;inset:0 0 0 48%;clip-path:polygon(0 0,100% 21%,100% 100%,0 100%)}
-.shape::before{background:linear-gradient(#f6eee5,rgb(246 238 229/0))}
-.grey .shape::before{background:linear-gradient(#f0e4d6,rgb(240 228 214/0))}
+/* The drawing behind the headings and portraits: arcs, tiles and colour samples, redrawn from Andreea's portrait. */
+.art{position:absolute;overflow:visible;pointer-events:none}
+.motif{--from:0px;top:var(--from);left:0;width:100%;height:calc(100% - var(--from))}
+.standing .motif{--from:clamp(132px,13vw,164px)}
 .shape .heading{position:relative}
 .text p{max-width:none;font-size:18px;line-height:1.7}
 .text>*+*{margin-top:16px}.text>.reach{margin-top:36px;padding-top:26px;border-top:1px solid var(--ink);font-weight:600}.text>.links{margin-top:16px}
@@ -121,8 +122,6 @@ a:hover .colour,a:focus-visible .colour,.seen .colour{clip-path:polygon(0 0,300p
 dt{font-weight:600}dd{margin:0}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 48px}
 .facts dd{margin-top:8px}
-.part{border-top:1px solid var(--ink);padding-block:32px}
-.part>div>*+*{margin-top:16px}
 .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .swatches i{aspect-ratio:3/4;background:#f6eee5}.swatches i:nth-child(2){background:#c99a5b}.swatches i:nth-child(3){background:#9aa894}.swatches i:nth-child(4){background:#0d2612}.swatches i:nth-child(5){background:#8a5a3a}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -182,18 +181,20 @@ dt{font-weight:600}dd{margin:0}
 .tools{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .tools li{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .level{flex:none;display:flex;gap:5px}
-.level i{width:26px;height:8px;border:1px solid var(--ink)}
-.level .on{background:var(--ink)}
+.level i{width:26px;height:8px;border:1px solid var(--fine)}
+/* The colours of the drawings, from the light of the sun to terracotta. */
+.level .on{background:var(--mark);border-color:var(--mark)}
+.level i{--mark:#f0cb95}.level i:nth-child(2){--mark:#e9b777}.level i:nth-child(3){--mark:#e2a25a}.level i:nth-child(4){--mark:#cf7350}.level i:nth-child(5){--mark:#b04a2c}
 @media(max-width:400px){.level i{width:20px}}
 @media(max-width:1000px) and (min-width:761px){.level{gap:4px}.level i{width:16px}}
 .rows div{align-items:start}.rows dd{line-height:1.55}
-/* The portrait stands on the lower edge of its section, in front of the slanted shape. */
+/* The portrait stands on the lower edge of its section, in front of the drawing. */
 .standing{padding-bottom:0}
 .standing .text{padding-bottom:clamp(48px,6vw,88px)}
 .standing .shape{min-height:690px}
 .portrait{position:absolute;right:3%;bottom:0;width:min(47%,290px);height:auto}
 @media(max-width:1000px){.standing .shape{min-height:560px}}
-@media(max-width:760px){.standing .shape{min-height:0;display:flex;flex-direction:column}.standing .portrait{order:1;position:relative;right:auto;width:min(58%,260px);margin:24px 6px 0 auto}.standing .shape::before{inset:0 0 0 38%}}
+@media(max-width:760px){.standing .shape{min-height:0;display:flex;flex-direction:column}.standing .portrait{order:1;position:relative;right:auto;width:min(58%,260px);margin:24px 6px 0 auto}}
 .files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
 .files a{display:inline-block;padding-block:6px;margin-block:-6px}
 .tiles.all li:only-child{grid-column:1/-1}
@@ -242,3 +243,178 @@ footer :focus-visible{outline-color:#e3b98f}
 .up:hover{background:var(--soft);color:var(--ink);border-color:var(--ink)}
 .up svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.5}
 @media(prefers-reduced-motion:reduce){.up{transition:none}}
+/* The Work page: a full picture under a black layer (40% transparent), an introduction, then the gallery with its tabs. */
+.over{position:relative;isolation:isolate;display:grid;min-height:clamp(480px,calc(100svh - 81px),860px);background:#000;color:#fff}
+.over>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
+.over::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.6)}
+.over>div{display:grid;grid-template-rows:1fr auto;gap:32px;padding:56px max(20px,calc((100% - 1200px)/2)) 48px}
+.over h1{align-self:center;max-width:15ch;font-size:clamp(38px,5.4vw,76px);line-height:1.06}
+.over :focus-visible{outline-color:#fff}
+.discover{justify-self:start;display:flex;align-items:center;gap:18px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.discover svg{width:60px;padding:17px;border:1px solid rgb(255 255 255/.7);border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.5;transition:background .2s,color .2s}
+.discover:hover svg{background:#fff;color:#0d2612}
+main>.lead-in{flex:none;scroll-margin-top:-40px}
+.lead-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;align-items:center;padding-block:0}
+.lead-in>.text{padding-block:88px}
+.lead-in .heading+p{margin-top:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 36px;margin-bottom:36px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.tabs button{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--mid);font:inherit;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
+.gallery a{display:block;text-decoration:none}
+.gallery .cover{height:auto;aspect-ratio:4/3}
+.gallery .pair{height:100%}.gallery .cover .pair img{object-fit:contain;padding:4%}
+.gallery a:hover .go circle{fill:var(--ink)}.gallery a:hover .go path{stroke:var(--bg)}
+.gallery.one{grid-template-columns:minmax(0,1fr)}.gallery.one .cover{aspect-ratio:2/1}
+.badge{left:0;transform:none;padding:6px 12px;font-size:14px}
+@media(max-width:1000px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.lead-in{gap:32px}.lead-in>.text{padding-block:64px}}
+@media(max-width:760px){.over{min-height:clamp(440px,calc(100svh - 61px),760px)}.over>div{padding-block:40px 32px}.lead-in{grid-template-columns:minmax(0,1fr);gap:0}.lead-in>.text{padding-block:52px 28px}main>.lead-in{scroll-margin-top:-60px}.tabs{gap:0 24px;margin-bottom:28px}.tabs button{min-height:44px;font-size:16px}.gallery.one .cover{aspect-ratio:3/2}}
+@media(max-width:560px){.gallery{grid-template-columns:minmax(0,1fr)}}
+.text p{text-wrap:pretty}
+@media(max-width:760px){.over>img{object-position:44% 100%}}
+/* Andreea in front of the drawing, standing on the lower edge of the section, as on the About page. */
+.stage{position:relative;align-self:end;display:flex;justify-content:center;padding-top:56px}
+.stage img{position:relative;display:block;width:min(64%,300px);height:auto}
+@media(max-width:760px){.stage{padding-top:32px}.stage{justify-content:flex-end;padding-right:6%}.stage img{width:min(62%,280px)}}
+/* Beside the text, the drawing starts level with the heading and the picture is cut by the lower edge of the section. */
+@media(min-width:761px){.lead-in{align-items:stretch}.stage{align-self:stretch;min-height:440px;margin-top:88px;padding-top:44px;overflow:hidden}.stage img{position:absolute;top:28px;width:min(80%,325px)}}
+@media(min-width:761px) and (max-width:1000px){.stage{margin-top:64px}}
+@media(min-width:761px){.stage{justify-content:flex-end}.stage img{right:24px}}
+@media(max-width:760px){.standing .motif{--from:clamp(76px,21vw,130px)}}
+/* Parts of the same drawing, each built into the structure of its section. */
+:root{--fine:rgb(168 145 122/.75)}
+/* Home, About: the suns rise from the line above the figures. */
+.horizon .shape{padding-bottom:262px}
+.suns{left:0;bottom:0;width:100%;height:240px}
+.horizon .stats{margin-top:0;padding-top:44px;border-top:1px solid var(--fine)}
+/* Home, Work: the tiles stand on the shelf that carries the projects. */
+.ledge .shape{min-height:300px;padding-bottom:124px}
+.ledge .shape::before{content:"";position:absolute;left:0;bottom:0;width:min(100%,560px);aspect-ratio:560/92;background:url(../img/part-tiles.svg) 0 100%/100% auto no-repeat}
+.ledge .opening+*{margin-top:0;padding-top:28px;border-top:1px solid var(--fine)}
+.ledge .hold{top:-48px}
+/* About, Skills: the lines of the list run on to an axis, and an arc springs from its top. */
+.axes .shape{min-height:0}
+.axes .shape::before{content:"";position:absolute;inset:clamp(150px,13vw,176px) 0 0 18%;border:solid var(--fine);border-width:1px 0 0 1px;border-top-left-radius:100% 100%}
+.axes .shape::after{content:"";position:absolute;right:0;bottom:0;width:min(46%,250px);aspect-ratio:1;border-top-left-radius:100%;background:#f0cb95}
+.axes .rows{position:relative;margin-top:0}
+.axes .rows::before{content:"";position:absolute;inset:0 auto 0 -64px;width:1px;background:var(--fine)}
+.axes .rows div{position:relative}
+.axes .rows div::before{content:"";position:absolute;top:-1px;left:-64px;width:64px;height:1px;background:var(--fine)}
+.axes .rows div::after{content:"";position:absolute;top:-5px;left:-68px;width:9px;height:9px;border-radius:50%;background:#6f887f}
+.axes .rows div:nth-child(2)::after{background:#b04a2c}.axes .rows div:nth-child(3)::after{background:#cf922f}
+/* Contact: the whole landscape stands on the footer and runs off the left edge of the screen. */
+.ground{position:relative;overflow:hidden;padding-bottom:0}
+.ground .opening{position:relative;z-index:1}
+.ground .shape{min-height:600px}.ground .text{padding-bottom:64px}
+.ground::after{content:"";position:absolute;left:0;bottom:0;width:calc(50% + 20px);height:min(400px,34vw);background:url(../img/part-ground.svg) 100% 100%/auto 100% no-repeat}
+.land{right:calc(50% - 20px);bottom:0;width:auto;height:min(400px,34vw);aspect-ratio:570/380}
+@media(max-width:1000px){.axes .rows::before{left:-32px}.axes .rows div::before{left:-32px;width:32px}.axes .rows div::after{left:-36px}.horizon .shape{padding-bottom:190px}.suns{height:170px}.ground .shape{min-height:480px}}
+@media(max-width:760px){
+  .horizon .shape{min-height:0;padding-bottom:168px;border-bottom:1px solid var(--fine)}.suns{height:140px}
+  .horizon .stats{margin-top:40px;padding-top:0;border:0}
+  .ledge .opening{display:flex;flex-direction:column}.ledge .shape{display:contents}.ledge .shape .heading{order:0}.ledge .text{order:1}
+  .ledge .shape::before{order:2;position:static;width:calc(100% - 56px);margin-top:12px}
+  .axes .shape::before,.axes .shape::after,.axes .rows::before,.axes .rows div::before{content:none}
+  .axes .rows div::after{left:0}
+  .ground .shape{min-height:0}.ground .text{padding-bottom:calc(50vw + 32px)}
+  .ground::after{width:100%;height:50vw}.land{right:0;height:50vw}
+}
+.facts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.photo{display:block;width:100%;height:auto}
+.cover .photo{height:100%;object-fit:cover}
+.space{display:grid;place-items:center;max-width:none;aspect-ratio:16/9;border:1px dashed var(--mid);color:var(--mid);font-size:15px}
+@media(max-width:760px){.pager{gap:16px}.pager a{flex:1;font-size:18px;overflow-wrap:break-word}}
+.row{display:flex;gap:16px;align-items:flex-start}.row .photo{min-width:0}
+@media(max-width:760px){.row{gap:8px}}
+
+/* The moving line, with the letters of the logo at its two ends: the plan is A, home is Z. */
+.changing .compare .room{height:auto;max-height:none;aspect-ratio:var(--shape)}
+.ends{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:17px}
+.ends p{display:flex;align-items:center;gap:12px}
+.ends b{font-size:clamp(38px,4vw,56px);font-weight:600;line-height:1;opacity:calc(.3 + .7*var(--plan,.5))}
+.ends p:last-child b{opacity:calc(1 - .7*var(--plan,.5))}
+/* From A to Z, on the home page. */
+main>.path{flex:none;background:var(--ink);color:var(--soft)}
+.path{padding-block:clamp(64px,8vw,112px)}
+.intro-line{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.intro-line h2{font-size:clamp(34px,4.6vw,64px)}.intro-line h2 span{display:block;font-weight:400}
+.intro-line p{font-size:18px;line-height:1.6}
+.way{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 clamp(20px,3vw,44px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.end{display:block;height:clamp(120px,14.5vw,208px);width:auto;fill:#f0cb95}
+.way ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid rgb(251 246 239/.45)}
+.way li{position:relative;padding-top:24px}
+.way li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#f0cb95}
+.way li p{margin-top:10px;font-size:16px;line-height:1.55}
+/* The project page: an opening picture, the wish, the plan that becomes a home, then room after room. */
+.over.project>img{object-position:50% 55%}.over.project::before{background:rgb(0 0 0/.45)}
+.name{align-self:center}.over .name h1{max-width:13ch}.over .meta{margin-top:18px;color:#fff;font-size:18px}
+main>article>.wish{scroll-margin-top:0}
+.wish{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 64px;align-items:end;padding-block:clamp(56px,7.5vw,104px)}
+.dream{font-size:clamp(29px,3.9vw,54px);font-weight:600;line-height:1.12;letter-spacing:-.018em;text-wrap:balance;max-width:18ch}
+.wish div>p{font-size:18px;line-height:1.65}
+.wish .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--ink)}.wish .facts dd{margin-top:2px}
+.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px;align-items:center;padding-block:clamp(56px,7vw,100px)}
+.journey .hint{color:var(--mid)}
+.journey .heading{font-size:clamp(24px,2.5vw,34px)}.journey .heading span{white-space:nowrap}
+.journey .changing{width:min(100%,calc((100svh - 210px)*var(--shape)));min-width:min(100%,520px);margin-inline:auto}
+.above .photo{mix-blend-mode:multiply}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 0;align-items:center;padding-block:clamp(56px,7vw,104px)}
+.scene.turned{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.scene .told{grid-column:1;padding-right:clamp(28px,4vw,64px)}
+.scene .opens{grid-column:2}
+.turned .told{grid-column:2;grid-row:1;padding:0 0 0 clamp(28px,4vw,64px)}
+.turned .opens{grid-column:1;grid-row:1}
+.scene h2{font-size:clamp(30px,3.7vw,52px)}
+.scene .told p{margin-top:18px;font-size:19px;line-height:1.55;max-width:30ch}
+.scene .more{grid-column:1/-1;display:grid;gap:16px}
+.row.single{width:62%}.turned .row.single{margin-left:auto}
+.upright .opens .row{width:min(100%,560px);margin-left:auto}.upright.turned .opens .row{margin-left:0}
+.call{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px 64px;align-items:end;border-top:1px solid var(--ink);padding-block:clamp(56px,7vw,96px)}
+main>.call{flex:none}
+.call h2{font-size:clamp(30px,4.2vw,58px);max-width:14ch}
+.call p{font-size:18px;line-height:1.6}
+.go-on{display:inline-flex;align-items:center;gap:14px;min-height:52px;margin-top:22px;padding:0 24px;background:var(--ink);color:var(--soft);font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.go-on svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6;transition:translate .2s}
+.go-on:hover{color:var(--soft)}.go-on:hover svg{translate:5px 0}
+main>.faq{flex:none}.faq .shape{min-height:0}
+.faq details{border-top:1px solid var(--ink)}.faq details:last-child{border-bottom:1px solid var(--ink)}.faq .text>*+*{margin-top:0}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq h3{font-size:19px;line-height:1.35}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin:0 4px 6px 0;border:solid var(--ink);border-width:0 1.6px 1.6px 0;rotate:45deg}
+.faq [open] summary::after{rotate:225deg;margin-bottom:-6px}
+.faq details p{padding-bottom:22px;font-size:17px;line-height:1.6}
+.lang a{display:grid;place-items:center;min-height:44px;font-size:13px;color:var(--mid);text-decoration:none}
+.lang a+a::before{content:"/";margin-inline:7px;color:var(--mid);font-weight:400}.lang a+a{display:flex;align-items:center}
+.lang a[aria-current]{color:var(--ink);font-weight:600}.lang a:hover{color:var(--ink)}
+@media(max-width:1000px){.way{grid-template-columns:minmax(0,1fr);gap:28px}.way ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;border-top:0;padding:0}.way li{padding-top:18px;border-top:1px solid rgb(251 246 239/.45)}.end:last-child{justify-self:end}.journey{grid-template-columns:minmax(0,1fr)}.journey .changing{width:min(100%,calc(760px*var(--shape)))}}
+@media(max-width:760px){
+  .intro-line,.wish,.call{grid-template-columns:minmax(0,1fr)}
+  .way ol{grid-template-columns:minmax(0,1fr);gap:26px}
+  .scene,.scene.turned{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:48px}
+  .scene .told,.turned .told{grid-column:1;grid-row:auto;padding:0 0 14px}.scene .told p{margin-top:10px;font-size:17px}
+  .scene .opens,.turned .opens{grid-column:1;grid-row:auto}
+  .row.single{width:auto}
+  .row.three{flex-wrap:wrap}.row.three .photo:first-child{flex:0 0 100%!important}
+  .upright .opens .row{margin-left:0}
+  .over .meta{margin-top:12px;font-size:16px}
+}
+.cover .photo[src*="apartment/hero"]{object-position:78% 50%}
+.call.turn{border-top:0}.pager.white{background:var(--bg)}
+.scene .photo[src*="moodboard"]{mix-blend-mode:multiply}
+
+/* Slow light: the shapes behind the pages drift like the sun over a day. Everything that stands on a line grows from that line, so no gap opens under it. */
+.disc,.dome,.slide,.orbit,.axes .shape::after{animation:13s cubic-bezier(.45,0,.55,1) infinite alternate}
+.disc,.dome,.slide,.orbit{transform-box:fill-box;transform-origin:50% 100%}
+.disc{animation-name:drift;animation-duration:14s;animation-delay:-7s}
+.dome{animation-name:swell;animation-duration:10s;animation-delay:-3s}
+.dome.side{transform-origin:0 100%}
+.slide{animation-name:slide;animation-duration:12s;animation-delay:-6s}
+.orbit{transform-origin:50% 204px;animation-name:orbit;animation-duration:20s;animation-delay:-10s}
+.axes .shape::after{transform-origin:100% 100%;animation-name:swell;animation-delay:-5s}
+@keyframes drift{from{transform:translateX(-12px) scale(.98)}to{transform:translateX(12px) scale(1.03)}}
+@keyframes swell{from{transform:scale(.96)}to{transform:scale(1.05)}}
+@keyframes slide{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
+@keyframes orbit{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@media(prefers-reduced-motion:reduce){.disc,.dome,.slide,.orbit,.axes .shape::after{animation:none}}
