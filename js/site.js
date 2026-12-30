@@ -39,6 +39,7 @@
   // Software, each with its level drawn as five steps.
   const tools = list => `<ul class="tools">${list.map(([name, level]) => `<li><span>${name}</span><span class="level" role="img" aria-label="${t(C.about.level).replace('{n}', level)}">${[1, 2, 3, 4, 5].map(n => `<i${n <= level ? ' class="on"' : ''}></i>`).join('')}</span></li>`).join('')}</ul>`;
   const files = list => `<ul class="files">${list.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${t(name)}</a></li>`).join('')}</ul>`;
+  const links = () => `<ul class="links">${C.contact.links.map(x => `<li><a href="${x.url}"${x.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${ICONS[x.icon]}<span>${x.text}</span></a></li>`).join('')}</ul>`;
   const field = (id, tag, extra) => `<div class="field ${id}"><label for="f-${id}">${t(C.contact.form[id])}</label><${tag} id="f-${id}" name="${id}" ${extra}>${tag === 'textarea' ? '</textarea>' : ''}<p class="error" id="e-${id}" hidden></p></div>`;
   const form = () => `<form class="write" id="write" novalidate>
           ${field('name', 'input', 'type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name"')}
@@ -72,7 +73,7 @@
       <section class="band grey">${opening(t(C.pages.contact), NAME, `<p class="lead">${t(C.contact.title)}</p><p>${t(C.contact.text)}</p>
         ${C.contact.form.key ? form() : ''}
         <p class="reach">${t(C.contact.reach)}</p>
-        <ul class="links">${C.contact.links.map(x => `<li><a href="${x.url}"${x.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${ICONS[x.icon]}<span>${x.text}</span></a></li>`).join('')}</ul>`, 'h1')}</section>`,
+        ${links()}`, 'h1')}</section>`,
 
     lost: () => `<section class="band grey">${opening('404', t(C.ui.lostTitle), `<p>${t(C.ui.lostText)}</p><p><a href="work.html">${t(C.ui.allWork)}</a></p>`, 'h1')}</section>`
   };
@@ -98,6 +99,31 @@
       ${alone ? '' : `<nav class="pager band" aria-label="${t(C.pages.work)}"><a href="project-${before.id}.html"><small>${t(C.ui.prev)}</small>${t(before.title)}</a><a href="project-${after.id}.html"><small>${t(C.ui.next)}</small>${t(after.title)}</a></nav>`}`;
   };
 
+  // On phones the menu opens from a button.
+  let menuOpen = false;
+  function showMenu(open) {
+    menuOpen = open;
+    $('menu').setAttribute('aria-expanded', open);
+    $('menu').ariaLabel = t(open ? C.ui.menuClose : C.ui.menuOpen);
+  }
+  $('menu').addEventListener('click', () => showMenu(!menuOpen));
+  document.addEventListener('click', e => { if (menuOpen && (e.target.closest('#nav a') || !e.target.closest('header'))) showMenu(false); });
+  document.addEventListener('keydown', e => { if (menuOpen && e.key === 'Escape') { showMenu(false); $('menu').focus(); } });
+
+  // A round button that appears after some scrolling, and steps aside for the one in the footer.
+  const goUp = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'up';
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
+  up.addEventListener('click', goUp);
+  document.body.append(up);
+  const showUp = () => up.classList.toggle('on', scrollY > 200 && $('footer').getBoundingClientRect().top > innerHeight - 90);
+  addEventListener('scroll', showUp, { passive: true });
+  addEventListener('resize', showUp);
+
+  const menu = page => ['home', 'work', 'about', 'contact'].map(k => `<a href="${k === 'home' ? 'index' : k}.html"${k === page ? ' aria-current="page"' : ''}>${t(C.pages[k])}</a>`).join('');
+
   function render() {
     const id = (framed && location.hash.slice(1)) || document.body.dataset.page;
     const found = C.projects.find(p => 'project-' + p.id === id);
@@ -106,13 +132,18 @@
     document.documentElement.lang = lang;
     document.title = page === 'home' ? t(C.ui.pageTitle) : `${t(name)}, Andreea Zaharia`;
     $('logo').setAttribute('aria-label', t(C.ui.logo));
-    $('logo').innerHTML = `<img src="${C.logo}" alt="" width="917" height="1383">`;
+    $('logo').innerHTML = `<picture><source media="(prefers-color-scheme: dark)" srcset="${C.logoNegative}"><img src="${C.logo}" alt="" width="1742" height="464"></picture>`;
     $('nav').ariaLabel = t(C.ui.nav);
-    $('nav').innerHTML = ['home', 'work', 'about', 'contact'].map(k => `<a href="${k === 'home' ? 'index' : k}.html"${k === page ? ' aria-current="page"' : ''}>${t(C.pages[k])}</a>`).join('');
+    $('nav').innerHTML = menu(page);
+    showMenu(menuOpen);
     $('lang').ariaLabel = t(C.ui.lang);
     $('lang').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('main').innerHTML = found ? project(found) : pages[page]();
-    $('footer').innerHTML = '<div>' + (page === 'contact' ? '<p>Andreea Zaharia</p>' : `${heading(t(C.contact.footer[0]), t(C.contact.footer[1]))}<p><a href="contact.html">${t(C.ui.write)}</a></p>`) + `</div><img src="${C.logoLight}" alt="" width="917" height="1383">`;
+    $('footer').innerHTML = `<a class="mark" href="index.html" aria-label="${t(C.ui.logo)}"><img src="${C.logoNegative}" alt="" width="1742" height="464"></a>
+      <div class="last"><p>© ${new Date().getFullYear()} Andreea Zaharia</p><button type="button" id="top">${t(C.ui.top)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>`;
+    $('top').addEventListener('click', goUp);
+    up.ariaLabel = t(C.ui.top);
+    showUp();
     setUpPicture();
     setUpCards();
     setUpCarousel();
