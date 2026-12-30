@@ -142,7 +142,7 @@ const CONTENT = {
     { id: 'family-apartment', category: 'client', photo: 'img/projects/family/cover.webp',
       title: { ro: 'Apartament de familie', en: 'Family apartment' },
       summary: { ro: 'Fiecare cameră are personalitatea celui care o locuiește, iar împreună spun aceeași poveste.', en: 'Every room has the character of the person living in it, and together they tell one story.' },
-      images: { sketch: 'img/projects/family/plan.webp', full: 'img/projects/family/render.webp', size: [1417, 1673], view: [-30, 0, 1477, 1673], entrance: 'M4 832L50 866L4 900Z' },
+      images: { sketch: 'img/projects/family/plan.svg', full: 'img/projects/family/render.webp', size: [1417, 1673], view: [-30, 0, 1477, 1673], entrance: 'M4 832L50 866L4 900Z' },
       hero: 'img/projects/family/hero.webp',
       wish: { ro: 'O casă în care fiecare să aibă locul lui și toți să aibă unde să se adune.', en: 'A home where everyone has a place of their own, and all have a place to gather.' },
       seo: { title: { ro: 'Amenajare apartament de familie cu 3 camere | Andreea Zaharia', en: 'Three-room family apartment interior | Andreea Zaharia' }, text: { ro: 'Design interior pentru un apartament de familie: living cu șemineu, bucătărie cu dining, dressing și camera copilului, de la planul 2D la randări 3D.', en: 'Interior design for a family apartment: living room with fireplace, kitchen and dining, dressing room and child’s room, from 2D plan to 3D renders.' } },
