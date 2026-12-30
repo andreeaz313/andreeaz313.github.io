@@ -10,7 +10,12 @@
   let lang = document.documentElement.lang === 'ro' ? 'ro' : 'en', filter = 'all';
   if (framed) try { if (localStorage.getItem('language') === 'ro') lang = 'ro'; } catch {}
   const root = !framed && lang === 'ro' ? '../' : '';
-  const local = html => root ? html.replace(/(src|srcset|href)="img\//g, `$1="${root}img/`) : html;
+  const local = html => root ? html.replace(/(src|href)="img\//g, `$1="${root}img/`).replace(/srcset="[^"]*"/g, x => x.replace(/(^srcset="|, )img\//g, `$1${root}img/`)) : html;
+  // A picture in the size each screen needs (only on the site itself, not in a framed preview), with a blurred preview in its place until it arrives.
+  const picture = (src, sizes, more, style = '') => {
+    const [w, small, tiny] = PICTURES[src] || [];
+    return `<img src="${src}"${small?.length && !framed ? ` srcset="${small.map(x => `${src.replace('.webp', `-${x}.webp`)} ${x}w`).join(', ')}, ${src} ${w}w" sizes="${sizes}"` : ''} ${more}${tiny || style ? ` style="${style}${tiny ? `;background-image:url(data:image/webp;base64,${tiny})` : ''}"`.replace('";', '"') : ''}>`;
+  };
 
   const t = text => text[lang];
   const ICONS = {
@@ -27,7 +32,7 @@
   // The cover of a project: the plan that turns into a render, a photograph, or the drawn samples.
   const plan = p => p.images && !p.photo
     ? `<div class="plan pair"><img src="${p.images.sketch}" alt="" width="2180" height="1424"><img class="colour" src="${p.images.render}" alt="" width="2180" height="1424"></div>`
-    : p.photo ? `<img class="photo" src="${p.photo}" alt="${t(p.title)}">` : mood(p.mood);
+    : p.photo ? picture(p.photo, '(max-width: 760px) 640px, 900px', `class="photo" alt="${t(p.title)}" loading="lazy"`) : mood(p.mood);
   // The interactive picture: drag anywhere on it, or use the arrow keys on the handle.
   const room = ({ sketch, full, size: [w, h], view, entrance }) => `<svg class="room" viewBox="${view.join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="">
     <defs><clipPath id="cut"><rect id="cutRect" x="${w / 2}" y="-4000" width="20000" height="12000"/></clipPath></defs>
@@ -97,7 +102,7 @@
       ${call()}`,
 
     work: () => `
-      <section class="over"><img src="img/work-hero.webp" alt="" width="2400" height="1800"><div><h1>${t(C.work.hero)}</h1>
+      <section class="over">${picture('img/work-hero.webp', '100vw', 'alt="" width="2400" height="1800" fetchpriority="high"')}<div><h1>${t(C.work.hero)}</h1>
         <button type="button" class="discover" id="discover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>${t(C.work.discover)}</button></div></section>
       <section class="band grey split lead-in" id="lead-in"><div class="text">${heading(t(C.pages.work), NAME)}${paragraphs(C.work.text)}${alone ? `<p>${t(C.ui.more)}</p>` : ''}</div>
         <div class="stage">${ART.motif}<img src="img/portrait-work.webp" alt="${t(C.work.photo)}" width="456" height="786"></div></section>
@@ -120,7 +125,11 @@
   };
 
   // One row of pictures, all the same height, each as wide as its proportions ask.
-  const row = (list, alt) => `<div class="row">${list.map(([src, w, h]) => `<img class="photo" src="${src}" alt="${alt}" width="${w}" height="${h}" style="flex:${(w / h).toFixed(3)} 1 0" loading="lazy">`).join('')}</div>`;
+  const row = (list, alt, wide = 1200) => {
+    const all = list.reduce((sum, [, w, h]) => sum + w / h, 0);
+    const sizes = (w, h, i) => `(max-width: 760px) ${list.length === 3 && !i ? 100 : Math.ceil(100 * w / h / (list.length === 3 ? all - list[0][1] / list[0][2] : all))}vw, ${Math.ceil(wide * w / h / all)}px`;
+    return `<div class="row">${list.map(([src, w, h], i) => picture(src, sizes(w, h, i), `class="photo" alt="${alt}" width="${w}" height="${h}" loading="lazy"`, `flex:${(w / h).toFixed(3)} 1 0`)).join('')}</div>`;
+  };
   // One room: its words beside the picture that opens it, running off the edge of the screen; the other pictures follow in rows.
   const scene = (p, x, i, cream) => {
     if (!x.pictures && !framed) return '';
@@ -129,7 +138,7 @@
     const rows = [];
     while (rest.length) rows.push(rest.splice(0, rest.length > 3 ? 2 : rest.length));
     return `<section class="scene band${cream ? ' grey' : ''}${i % 2 ? ' turned' : ''}${first.length === 1 && upright(first[0]) ? ' upright' : ''}"><div class="told"><h2>${t(x.title)}</h2><p>${t(x.text)}</p></div>
-        <div class="opens">${first.length ? row(first, alt) : `<p class="space">${t(C.ui.here)}</p>`}</div>${rows.length ? `<div class="more">${rows.map(r => row(r, alt).replace('"row"', r.length === 1 ? '"row single"' : r.length === 3 ? '"row three"' : '"row"')).join('')}</div>` : ''}</section>`;
+        <div class="opens">${first.length ? row(first, alt, 800) : `<p class="space">${t(C.ui.here)}</p>`}</div>${rows.length ? `<div class="more">${rows.map(r => row(r, alt, r.length === 1 ? 744 : 1200).replace('"row"', r.length === 1 ? '"row single"' : r.length === 3 ? '"row three"' : '"row"')).join('')}</div>` : ''}</section>`;
   };
   const project = p => {
     const i = C.projects.indexOf(p), n = C.projects.length;
@@ -139,7 +148,7 @@
     const start = p.images || p.plans ? 0 : 1, cream = k => (k + start) % 2 === 0, last = p.parts.length;
     return `
       <article>
-      <section class="over project">${p.hero ? `<img src="${p.hero}" alt="" fetchpriority="high">` : ''}<div><div class="name"><h1>${t(p.title)}</h1>${meta(p)}</div>
+      <section class="over project">${p.hero ? picture(p.hero, '(max-width: 760px) 200vw, 100vw', 'alt="" fetchpriority="high"') : ''}<div><div class="name"><h1>${t(p.title)}</h1>${meta(p)}</div>
         <button type="button" class="discover" id="discover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>${t(C.work.discover)}</button></div></section>
       <section class="band grey wish" id="lead-in"><p class="dream">${t(p.wish || p.summary)}</p><div><p>${t(p.summary)}</p>
         ${facts.length ? `<dl class="facts">${facts.map(f => `<div><dt>${t(f)}</dt><dd>${t(p.facts[f.id])}</dd></div>`).join('')}</dl>` : ''}</div></section>
@@ -207,6 +216,10 @@
     setUpCarousel();
     setUpForm();
   }
+
+  // The pictures are only for looking at: no menu, no dragging, no saving by a long press (see site.css).
+  document.addEventListener('contextmenu', e => { if (e.target.closest('#main img, .row, .over, .cover, .compare, .above, .stage, .shape')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest('#main img, .cover')) e.preventDefault(); });
 
   // The contact form. What the visitor has typed survives a change of language or page.
   const draft = {};

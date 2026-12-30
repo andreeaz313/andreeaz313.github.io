@@ -418,3 +418,12 @@ main>.faq{flex:none}.faq .shape{min-height:0}
 @keyframes slide{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
 @keyframes orbit{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
 @media(prefers-reduced-motion:reduce){.disc,.dome,.slide,.orbit,.axes .shape::after{animation:none}}
+
+/* The blurred preview of a picture lies exactly under it. */
+.photo,.over>img{background:var(--soft) 50%/cover no-repeat}
+@media(max-width:760px){.over>img{background-position:44% 100%}}
+.cover .photo[src*="apartment/hero"]{background-position:78% 50%}
+
+/* The pictures are only for looking at. */
+#main img,.room image{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.cover,.row,.over,.compare{-webkit-touch-callout:none}

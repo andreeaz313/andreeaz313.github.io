@@ -24,7 +24,11 @@ Paginile sunt scrise complet, ca motoarele de căutare și asistenții AI să ci
 
 ## Imaginile proiectelor
 
-Imaginile actuale sunt provizorii, la rezoluția din Behance. Versiunile HD se pun cu același nume, iar dimensiunile lor se actualizează în `js/content.js`.
+Fiecare imagine stă în `img/projects/<nume>/`, în format WebP, cu cel mult 1600 px lățime (2400 px pentru imaginea mare de sus). Dimensiunile ei se scriu în `js/content.js`.
+
+După orice imagine nouă sau schimbată: `python3 tools/pictures.py` (o singură dată, înainte: `pip install pillow`). Se creează variantele mici, `-480`, `-960` și `-1400`, și `js/pictures.js`, cu previzualizările estompate. Apoi se regenerează paginile.
+
+Fotografiile făcute cu telefonul conțin locația GPS. Se salvează fără metadate înainte de a ajunge aici.
 
 ## Adăugarea unui proiect
 
